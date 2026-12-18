@@ -5,8 +5,8 @@
 - **Nom et prénom** : HASINJAKA Jean Samuel
 - **Numéro d'étudiant** : ETU004795
 - **Rôle dans le binôme** : B
-- **Dépôt** : 
-- **Binôme** : 
+- **Dépôt** : https://github.com/ETU004883/cantine-s3-HASINJAKA-RAKOTONIERANA
+- **Binôme** : ETU004883
 
 ## Journal des tâches
 
