@@ -88,9 +88,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les contrôles du navigateur ne suffisent pas, car un utilisateur peut les contourner ou envoyer directement des données au serveur. Il faut donc vérifier les données côté PHP pour garantir qu'elles sont correctes avant de les enregistrer dans la base de données.
+2. Cette règle est appliquée dans la requête SQL de la fonction `verifierDisponibilite()`, grâce à la condition `WHERE statut = 'confirmee'`. Si on oubliait cette condition, les réservations annulées seraient comptabilisées. Mme Hanta pourrait alors voir une réservation refusée alors qu'il reste réellement des places disponibles.
+3. Il faut vérifier les règles dans un ordre fixe pour que tous les refus soient traités de la même manière et que seul le premier problème rencontré soit affiché. Par exemple, si une réservation dépasse les 5 jours autorisés (R2) et demande également un nombre de couverts invalide (R3), c'est R2 qui s'affiche, car elle est vérifiée avant R3.
 
 ### Niveau 2
 

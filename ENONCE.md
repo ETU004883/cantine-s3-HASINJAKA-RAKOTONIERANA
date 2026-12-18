@@ -169,12 +169,12 @@ Répondez en quelques phrases dans `NOTES.md`.
 
 ### Répartition du binôme (niveau 1)
 
-| Tâche | Contenu | Responsable | Relecture croisée |
-|---|---|---|---|
-| T1 | Route `POST /reserver` : lecture du formulaire, enregistrement avec montant 0, message de résultat | A | B |
-| T2 | R1 et R2 : validation des saisies et des dates | A | B |
-| T3 | R3 et R4 : délai et disponibilité | B | A |
-| T4 | Jeux d'essai du niveau 1 : A teste le code de B, B teste le code de A. Réponses aux questions. | A et B | |
+| Tâche | Contenu                                                                                            | Responsable | Relecture croisée |
+| ----- | -------------------------------------------------------------------------------------------------- | ----------- | ----------------- |
+| T1    | Route `POST /reserver` : lecture du formulaire, enregistrement avec montant 0, message de résultat | A           | B                 |
+| T2    | R1 et R2 : validation des saisies et des dates                                                     | B           | A                 |
+| T3    | R3 et R4 : délai et disponibilité                                                                  | A           | B                 |
+| T4    | Jeux d'essai du niveau 1 : A teste le code de B, B teste le code de A. Réponses aux questions.     | B           | A                 |
 
 *Conseil : B n'a pas besoin d'attendre T1. B peut écrire dès le début le calcul des couverts déjà réservés un jour donné, dans un fichier à part, puis faire `git pull` quand A a poussé T1. Un fichier par tâche limite les conflits.*
 
