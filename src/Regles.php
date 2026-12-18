@@ -81,4 +81,22 @@ final class Regles
         }
         return null;
     }
+
+    public static function r5(PDO $pdo, string $menu, int $couverts, string $debut, string $fin, string $dateJour): int
+    {
+        $s = $pdo->prepare('SELECT prix FROM menus WHERE code = :c');
+        $s->execute([':c' => $menu]);
+        $prix = (int) $s->fetchColumn();
+
+        $jours = (int) self::date($debut)->diff(self::date($fin))->format('%a') + 1;
+        $montant = $couverts * $jours * $prix;
+
+        $ecart = (int) self::date($dateJour)->diff(self::date($debut))->format('%r%a');
+        if ($ecart >= 2 && $ecart <= 4) {
+            $montant += intdiv($montant * 10, 100);
+        }
+        return $montant;
+    }
+
+    
 }
