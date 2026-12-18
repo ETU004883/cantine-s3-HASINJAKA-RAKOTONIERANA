@@ -41,14 +41,23 @@ Flight::route('POST /reserver', function () {
     $erreur ??= Regles::r3($dateJour, $debut);
     $erreur ??= Regles::r4($pdo, $debut, $fin, (int) $couverts);
 
+    $montant = 0;
     if ($erreur === null) {
+        $montant = Regles::r5($pdo, $menu, (int) $couverts, $debut, $fin, $dateJour);
         $pdo->prepare(
             "INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
-             VALUES (:c, :m, :n, :d, :f, 0, 'confirmee', :j)"
-        )->execute([':c' => $client, ':m' => $menu, ':n' => (int) $couverts, ':d' => $debut, ':f' => $fin, ':j' => $dateJour]);
+             VALUES (:c, :m, :n, :d, :f, :mt, 'confirmee', :j)"
+        )->execute([':c' => $client, ':m' => $menu, ':n' => (int) $couverts, ':d' => $debut, ':f' => $fin, ':mt' => $montant, ':j' => $dateJour]);
     }
 
-    afficher($pdo, $erreur ?? 'Réservation enregistrée.', $erreur === null ? 'succes' : 'erreur', $d, $dateJour);
+    afficher(
+        $pdo,
+        $erreur ?? "Réservation enregistrée. Montant : $montant Ar.",
+        $erreur === null ? 'succes' : 'erreur',
+        $d,
+        $dateJour
+    );
 });
+
 
 Flight::start();

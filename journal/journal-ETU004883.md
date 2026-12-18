@@ -15,7 +15,7 @@ Une ligne par tâche (ou par correction importante).
 | Date | Tâche | Hash du commit                  | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 | ---- | ----- | ------------------------------- | ------------------------------- | ---------------------------------------- |
 |      | R1    | T1 : Validation de R1 niveau-1  |                                 | B                                        |
-|      | R3    | T3: Validation de R3 - niveau-3 |  a                               | B                                        |
+|      | R3    | T3: Validation de R3 - niveau-3 |                                 | B                                        |
 |      |       |                                 |                                 |                                          |
 
 ## Difficultés rencontrées
