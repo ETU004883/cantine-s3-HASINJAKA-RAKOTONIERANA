@@ -2,10 +2,10 @@
 
 ## Le binôme
 
-|            | Nom et prénom         | Numéro d'étudiant | Identifiant GitHub ou GitLab    |
-| ---------- | --------------------- | ----------------- | ------------------------------- |
-| Étudiant A | HASINJAKA JEAN SAMUEL | ETU004795         | HasinjakajeanSamuel / ETU004795 |
-| Étudiant B |                       | ETU               |                                 |
+|            | Nom et prénom         | Numéro d'étudiant | Identifiant GitHub ou GitLab              |
+| ---------- | --------------------- | ----------------- | ----------------------------------------- |
+| Étudiant A | HASINJAKA JEAN SAMUEL | ETU004795         | HasinjakajeanSamuel / ETU004795           |
+| Étudiant B | RAKOTONIERANA         | ETU004883         | ETU004883 / erasmorakotonierana@gmail.com |
 
 Adresse du dépôt public : 
 

@@ -30,15 +30,15 @@ Un petit site existe déjà. Il n'a qu'**une seule page** : un formulaire de ré
 
 Le fichier `NOTES.md` contient un aide-mémoire (Flight, PDO, dates) et l'espace pour vos réponses.
 
-| Fichier ou dossier | Rôle |
-|---|---|
-| `public/index.php` | Les routes Flight. Pour l'instant : seulement `GET /`. |
-| `views/accueil.php` | La page unique (formulaire + liste). Déjà prête. |
-| `src/Database.php` | Connexion à la base SQLite. Déjà prête. |
-| `schema.sql`, `seed.sql` | Les tables et les données de démonstration. |
-| `bin/init-db.php` | Recrée la base. À relancer pour repartir des données d'origine. |
-| `modeles/` | Modèles de journaux à copier dans `journal/`. |
-| `journal/` | Vos journaux (un par personne). |
+| Fichier ou dossier       | Rôle                                                            |
+| ------------------------ | --------------------------------------------------------------- |
+| `public/index.php`       | Les routes Flight. Pour l'instant : seulement `GET /`.          |
+| `views/accueil.php`      | La page unique (formulaire + liste). Déjà prête.                |
+| `src/Database.php`       | Connexion à la base SQLite. Déjà prête.                         |
+| `schema.sql`, `seed.sql` | Les tables et les données de démonstration.                     |
+| `bin/init-db.php`        | Recrée la base. À relancer pour repartir des données d'origine. |
+| `modeles/`               | Modèles de journaux à copier dans `journal/`.                   |
+| `journal/`               | Vos journaux (un par personne).                                 |
 
 ---
 
