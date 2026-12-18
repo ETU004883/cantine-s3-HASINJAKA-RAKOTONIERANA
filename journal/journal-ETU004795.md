@@ -5,8 +5,8 @@
 - **Nom et prénom** : HASINJAKA Jean Samuel
 - **Numéro d'étudiant** : ETU004795
 - **Rôle dans le binôme** : B
-- **Dépôt** : 
-- **Binôme** : 
+- **Dépôt** : https://github.com/ETU004883/cantine-s3-HASINJAKA-RAKOTONIERANA
+- **Binôme** : ETU004883
 
 ## Journal des tâches
 
@@ -14,9 +14,9 @@
 
 | Date                | Tâche                                                                                | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 | ------------------- | ------------------------------------------------------------------------------------ | -------------- | ------------------------------- | ---------------------------------------- |
-| 2026-12-18 15:38    | Créer une fonction simple pour vérifier les dates selon R2.                          | 5f8039d        | 1                               |                                          |
-| 2026-12-18<br>15:55 | Intégrer la vérification R2 dans la route `POST /reserver` de Flight.                | 5f8039d        | 1                               |                                          |
-| 2026-12-18<br>16:38 | Création de la fonction verifierDisponibilite($pdo, $dateDebut, $dateFin, $couverts) | 36e810a        | 1                               |                                          |
+| 2026-12-18 15:38    | Créer une fonction simple pour vérifier les dates selon R2.                          | 5f8039d        | 1,2,3                           | A                                        |
+| 2026-12-18<br>15:55 | Intégrer la vérification R2 dans la route `POST /reserver` de Flight.                | 5f8039d        | 1,2,3                           | A                                        |
+| 2026-12-18<br>16:38 | Création de la fonction verifierDisponibilite($pdo, $dateDebut, $dateFin, $couverts) | 36e810a        | 1,2,3                           | A                                        |
 
 ## Difficultés rencontrées
 
