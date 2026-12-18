@@ -12,15 +12,16 @@
 
 Une ligne par tâche (ou par correction importante).
 
-| Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
-|---|---|---|---|---|
-| | | | | |
-| | | | | |
-| | | | | |
+| Date                | Tâche                                                                                | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
+| ------------------- | ------------------------------------------------------------------------------------ | -------------- | ------------------------------- | ---------------------------------------- |
+| 2026-12-18 15:38    | Créer une fonction simple pour vérifier les dates selon R2.                          | 5f8039d        |                                 |                                          |
+| 2026-12-18<br>15:55 | Intégrer la vérification R2 dans la route `POST /reserver` de Flight.                | 5f8039d        |                                 |                                          |
+| 2026-12-18<br>16:38 | Création de la fonction verifierDisponibilite($pdo, $dateDebut, $dateFin, $couverts) |                |                                 |                                          |
 
 ## Difficultés rencontrées
 
 (Un problème, la cause trouvée, la solution.)
+
 
 ## Apprentissages
 

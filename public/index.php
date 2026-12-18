@@ -50,6 +50,50 @@ function verifierDates($dateDebut, $dateFin)
     return null;
 }
 
+// ==========================================
+// FONCTION R4 : VERIFICATION DE DISPONIBILITE
+// ==========================================
+
+function verifierDisponibilite($pdo, $dateDebut, $dateFin, $couverts)
+{
+    // Préparer la requête SQL
+    $sql = "SELECT COALESCE(SUM(couverts), 0)
+            FROM reservations
+            WHERE statut = 'confirmee'
+            AND date_debut <= ?
+            AND date_fin >= ?";
+
+    $stmt = $pdo->prepare($sql);
+
+    // Convertir les dates
+    $debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
+    $fin = DateTime::createFromFormat('!Y-m-d', $dateFin);
+
+    // Parcourir chaque jour de la période
+    while ($debut <= $fin) {
+
+        $jour = $debut->format('Y-m-d');
+
+        // Récupérer les couverts déjà réservés ce jour
+        $stmt->execute([$jour, $jour]);
+
+        $dejaReserves = (int) $stmt->fetchColumn();
+
+        // Vérifier la capacité maximale
+        if ($dejaReserves + $couverts > 120) {
+            return "R4 : Capacité dépassée le $jour. "
+                 . "Couverts déjà réservés : $dejaReserves. "
+                 . "Couverts demandés : $couverts. "
+                 . "Capacité maximale : 120.";
+        }
+
+        // Passer au jour suivant
+        $debut->modify('+1 day');
+    }
+
+    return null;
+}
+
 
 // ==========================================
 // ROUTE GET : PAGE D'ACCUEIL
@@ -89,20 +133,32 @@ Flight::route('POST /reserver', function () {
 
     $dateDebut = $donnees['date_debut'] ?? '';
     $dateFin = $donnees['date_fin'] ?? '';
-
+    $couverts = $donnees['couverts'] ?? '';
+    
     // 2. Vérifier la règle R2
+    $pdo = Database::connexion();
     $erreur = verifierDates($dateDebut, $dateFin);
 
     if ($erreur !== null) {
         $message = $erreur;
         $type = 'erreur';
-    } else {
-        $message = "R2 : Les dates sont correctes !";
-        $type = 'succes';
-    }
+    } else {        
 
-    // 3. Se reconnecter à la base de données
-    $pdo = Database::connexion();
+        $erreur = verifierDisponibilite(
+            $pdo,
+            $dateDebut,
+            $dateFin,
+            (int) $couverts
+        );
+
+        if ($erreur !== null) {
+            $message = $erreur;
+            $type = 'erreur';
+        } else {
+            $message = "Les dates et la disponibilité sont correctes !";
+            $type = 'succes';
+        }
+    }
 
     // 4. Récupérer les réservations
     $reservations = $pdo->query(
