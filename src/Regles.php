@@ -89,14 +89,20 @@ final class Regles
         $prix = (int) $s->fetchColumn();
 
         $jours = (int) self::date($debut)->diff(self::date($fin))->format('%a') + 1;
-        $montant = $couverts * $jours * $prix;
+        $repas = $couverts * $jours;
+        $montant = $repas * $prix;
 
         $ecart = (int) self::date($dateJour)->diff(self::date($debut))->format('%r%a');
         if ($ecart >= 2 && $ecart <= 4) {
             $montant += intdiv($montant * 10, 100);
         }
+
+        if ($repas >= 100) {
+            $montant -= intdiv($montant * 10, 100);
+        }
+
         return $montant;
     }
 
-    
+
 }
